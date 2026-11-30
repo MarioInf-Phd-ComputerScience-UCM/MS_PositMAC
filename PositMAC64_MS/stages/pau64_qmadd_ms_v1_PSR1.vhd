@@ -24,7 +24,6 @@ entity Pau64_qmadd_ms_v1_PSR1 is
         B_sf_in                 : in std_logic_vector(8 downto 0);
         B_frac_in               : in std_logic_vector(58 downto 0);
         B_nzn_in                : in std_logic;
-        INFO_newOp_in           : in std_logic;
         INFO_OpCode_in          : in std_logic_vector((OPCODE_LEN-1) downto 0);
         INFO_OpTag_in           : in std_logic_vector((OPTAG_LEN-1) downto 0);
         INFO_ReadyStage_in      : in std_logic;
@@ -39,7 +38,6 @@ entity Pau64_qmadd_ms_v1_PSR1 is
         B_sf_out                : out std_logic_vector(8 downto 0);
         B_frac_out              : out std_logic_vector(58 downto 0);
         B_nzn_out               : out std_logic;
-        INFO_newOp_out          : out std_logic;
         INFO_OpCode_out         : out std_logic_vector((OPCODE_LEN-1) downto 0);
         INFO_OpTag_out          : out std_logic_vector((OPTAG_LEN-1) downto 0);
         INFO_ReadyFeedback_out  : out std_logic
@@ -51,7 +49,6 @@ architecture arch of Pau64_qmadd_ms_v1_PSR1 is
 
     signal stateReady       : std_logic;
     signal enable_reg       : std_logic;
-    signal INFO_newOp_reg   : std_logic;
 
 begin
 
@@ -72,18 +69,13 @@ begin
                     B_nzn_out           <= '0';
                     B_sf_out            <= (others => '0');
                     B_sgn_out           <= '0';
-                    INFO_newOp_out      <= '0';
                     INFO_OpCode_out     <= (others => '0');
                     INFO_OpTag_out      <= (others => '0');
                     enable_reg          <= '0';
-                    INFO_newOp_reg      <= '0';
                 else
                 
                     if (enable_in = '1') then
                         enable_reg <= '1';
-                    end if;
-                    if (INFO_newOp_in = '1') then
-                        INFO_newOp_reg <= '1';
                     end if;
 
                     if (stateReady = '1') then
@@ -96,14 +88,11 @@ begin
                         B_nzn_out           <= B_nzn_in;
                         B_sf_out            <= B_sf_in;
                         B_sgn_out           <= B_sgn_in;
-                        INFO_newOp_out      <= (INFO_newOp_reg or INFO_newOp_in);
                         INFO_OpCode_out     <= INFO_OpCode_in;
                         INFO_OpTag_out      <= INFO_OpTag_in;
                         enable_reg          <= '0';
-                        INFO_newOp_reg      <= '0';
                     else
                         enable_out          <= '0';
-                        INFO_newOp_out      <= '0';
                     end if;
                 end if;
             end if;
@@ -120,7 +109,6 @@ begin
         B_nzn_out           <= B_nzn_in;
         B_sf_out            <= B_sf_in;
         B_sgn_out           <= B_sgn_in;
-        INFO_newOp_out      <= INFO_newOp_in;
         INFO_OpCode_out     <= INFO_OpCode_in;
         INFO_OpTag_out      <= INFO_OpTag_in;
     end generate gen_combinatorial;

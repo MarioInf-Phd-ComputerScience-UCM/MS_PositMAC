@@ -2,8 +2,16 @@
 
 This repository contains the source files of 32- and 64-bits Multispeculative Posit Multiply-Accumulative Units, used en the next publication referenced by:
 
-```TEX
-In progress
+```bibtex
+@misc{alonso2026highfrequencymultispeculativemultiplyaccumulationunit,
+      title={High-frequency Multispeculative Multiply-Accumulation Unit for Fused Posit Arithmetic}, 
+      author={Mario Alonso and Miguel Ángel Sacristán and Guillermo Botella and Alberto A. Del Barrio},
+      year={2026},
+      eprint={2609.19859},
+      archivePrefix={arXiv},
+      primaryClass={cs.AR},
+      url={https://arxiv.org/abs/2609.19859}, 
+}
 ```
 
 ## Unit architecture
@@ -41,7 +49,6 @@ entity PositMAC64_MS is
         clk             : in std_logic;
         rst             : in std_logic;
         enable          : in std_logic;
-        newOp           : in std_logic; 
         A               : in std_logic_vector((POSIT64LEN-1) downto 0);
         B               : in std_logic_vector((POSIT64LEN-1) downto 0);
         QA_OpCode       : in std_logic_vector((OPCODE_LEN-1) downto 0);
@@ -86,7 +93,6 @@ end entity;
 - **clk:** Master system clock signal.
 - **rst:** Active-high system reset signal.
 - **enable:** Enable signal to control pipeline execution. Must be `1` each time that the components received a new operation.
-- **newOp:** High-active control flag indicating the start of a new operation.
 - **A:** First input operand represented in 64-bit posit format.
 - **B:** Second input operand represented in 64-bit posit format.
 - **QA_OpCode:** Operation code vector associated with the incoming operation. The supported values are:

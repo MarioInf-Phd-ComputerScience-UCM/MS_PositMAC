@@ -41,7 +41,6 @@ entity PositMAC64_MS is
         clk             : in std_logic;
         rst             : in std_logic;
         enable          : in std_logic;
-        newOp           : in std_logic; 
         A               : in std_logic_vector((POSIT64LEN-1) downto 0);
         B               : in std_logic_vector((POSIT64LEN-1) downto 0);
         QA_OpCode       : in std_logic_vector((OPCODE_LEN-1) downto 0);
@@ -95,7 +94,6 @@ architecture arch of PositMAC64_MS is
             B_sf_in                 : in std_logic_vector(8 downto 0);
             B_frac_in               : in std_logic_vector(58 downto 0);
             B_nzn_in                : in std_logic;
-            INFO_newOp_in           : in std_logic;
             INFO_OpCode_in          : in std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_in           : in std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyStage_in      : in std_logic;
@@ -110,7 +108,6 @@ architecture arch of PositMAC64_MS is
             B_sf_out                : out std_logic_vector(8 downto 0);
             B_frac_out              : out std_logic_vector(58 downto 0);
             B_nzn_out               : out std_logic;
-            INFO_newOp_out          : out std_logic;
             INFO_OpCode_out         : out std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_out          : out std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyFeedback_out  : out std_logic
@@ -151,7 +148,6 @@ architecture arch of PositMAC64_MS is
             B_nzn_in                : in std_logic;
             B_sf_in                 : in std_logic_vector(8 downto 0);
             AB_frac_in              : in std_logic_vector(121 downto 0);
-            INFO_newOp_in           : in std_logic;
             INFO_OpCode_in          : in std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_in           : in std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyStage_in      : in std_logic;
@@ -165,7 +161,6 @@ architecture arch of PositMAC64_MS is
             B_nzn_out               : out std_logic;
             B_sf_out                : out std_logic_vector(8 downto 0);
             AB_frac_out             : out std_logic_vector(121 downto 0);
-            INFO_newOp_out          : out std_logic;
             INFO_OpCode_out         : out std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_out          : out std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyFeedback_out  : out std_logic
@@ -205,7 +200,6 @@ architecture arch of PositMAC64_MS is
             paddedFrac_Sin          : in std_logic_vector(615 downto 0);
             neg_sf_in               : in std_logic;
             AB_sgn_in               : in std_logic;
-            INFO_newOp_in           : in std_logic;
             INFO_OpCode_in          : in std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_in           : in std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyStage_in      : in std_logic;
@@ -220,7 +214,6 @@ architecture arch of PositMAC64_MS is
             paddedFrac_out          : out std_logic_vector(615 downto 0);
             neg_sf_out              : out std_logic;
             AB_sgn_out              : out std_logic;
-            INFO_newOp_out          : out std_logic;
             INFO_OpCode_out         : out std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_out          : out std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyFeedback_out  : out std_logic
@@ -257,7 +250,6 @@ architecture arch of PositMAC64_MS is
             enable_in               : in std_logic;
             AB_nar_in               : in std_logic;
             AB_quire_in             : in std_logic_vector(1023 downto 0);
-            INFO_newOp_in           : in std_logic;
             INFO_OpCode_in          : in std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_in           : in std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyStage_in      : in std_logic;
@@ -266,7 +258,6 @@ architecture arch of PositMAC64_MS is
             enable_out              : out std_logic;
             AB_nar_out              : out std_logic;
             AB_quire_out            : out std_logic_vector(1023 downto 0);
-            INFO_newOp_out          : out std_logic;
             INFO_OpCode_out         : out std_logic_vector((OPCODE_LEN-1) downto 0);
             INFO_OpTag_out          : out std_logic_vector((OPTAG_LEN-1) downto 0);
             INFO_ReadyFeedback_out  : out std_logic
@@ -287,7 +278,6 @@ architecture arch of PositMAC64_MS is
             enable              : in std_logic;
             QA_OpCode           : in std_logic_vector((OPCODE_LEN-1) downto 0);
             QA_OpTag            : in std_logic_vector((OPTAG_LEN-1) downto 0);
-            newOp               : in std_logic;
             AB_quire            : in std_logic_vector((QUIRE64LEN-1) downto 0);
             AB_nar              : in std_logic;
             
@@ -321,7 +311,6 @@ architecture arch of PositMAC64_MS is
     signal A_sf_fromPSR1_toPSR2                     : std_logic_vector(8 downto 0);
     signal B_nzn_fromPSR1_toPSR2                    : std_logic;
     signal B_sf_fromPSR1_toPSR2                     : std_logic_vector(8 downto 0);
-    signal INFO_newOp_fromPSR1_toPSR2               : std_logic;
     signal INFO_OpCode_fromPSR1_toPSR2              : std_logic_vector((OPCODE_LEN-1) downto 0);
     signal INFO_OpTag_fromPSR1_toPSR2               : std_logic_vector((OPTAG_LEN-1) downto 0);
     signal INFO_readyStage_fromPSR1_toCtrl          : std_logic;
@@ -341,7 +330,6 @@ architecture arch of PositMAC64_MS is
     signal B_nzn_fromPSR2_toPSR3                    : std_logic;
     signal neg_sf_fromPSR2_toPSR3                   : std_logic;
     signal AB_frac_fromPSR2_toPSR3                  : std_logic_vector(121 downto 0);  
-    signal INFO_newOp_fromPSR2_toPSR3               : std_logic;
     signal INFO_OpCode_fromPSR2_toPSR3              : std_logic_vector((OPCODE_LEN-1) downto 0);
     signal INFO_OpTag_fromPSR2_toPSR3               : std_logic_vector((OPTAG_LEN-1) downto 0);
     signal INFO_readyStage_fromPSR2_toCtrl          : std_logic;
@@ -364,7 +352,6 @@ architecture arch of PositMAC64_MS is
     signal AB_sgn_fromPSR3_toStage4                 : std_logic;
 
     signal enable_fromPSR3_toPSR4                   : std_logic;
-    signal INFO_newOp_fromPSR3_toPSR4               : std_logic;
     signal INFO_OpCode_fromPSR3_toPSR4              : std_logic_vector((OPCODE_LEN-1) downto 0);
     signal INFO_OpTag_fromPSR3_toPSR4               : std_logic_vector((OPTAG_LEN-1) downto 0);
     signal INFO_readyStage_fromPSR3_toCtrl          : std_logic;
@@ -378,7 +365,6 @@ architecture arch of PositMAC64_MS is
     signal enable_fromPSR4_toStage5                 : std_logic;
     signal AB_nar_fromPSR4_toStage5                 : std_logic;
     signal AB_quire_fromPSR4_toStage5               : std_logic_vector(1023 downto 0);
-    signal INFO_newOp_fromPSR4_toStage5             : std_logic;
     signal INFO_OpCode_fromPSR4_toStage5            : std_logic_vector((OPCODE_LEN-1) downto 0);
     signal INFO_OpTag_fromPSR4_toStage5             : std_logic_vector((OPTAG_LEN-1) downto 0);
     signal INFO_readyStage_fromPSR4_toCtrl          : std_logic;
@@ -391,7 +377,6 @@ architecture arch of PositMAC64_MS is
     signal Ready_OpTag_fromStage5_toOut             : std_logic_vector((OPTAG_LEN-1) downto 0);
     signal Stage5_quireAddition_readyFlag           : std_logic;
 
-    signal INFO_newOp_fromPSR4_toOut                : std_logic;
     signal INFO_OpCode_fromPSR4_toOut               : std_logic_vector((OPCODE_LEN-1) downto 0);
     signal INFO_OpTag_fromPSR4_toOut                : std_logic_vector((OPTAG_LEN-1) downto 0);
     signal INFO_readyStage_fromPSR5_toCtrl          : std_logic;
@@ -447,7 +432,6 @@ begin
             B_sf_in                 => B_sf_fromStage1_toPSR1,
             B_frac_in               => B_frac_fromStage1_toPSR1,
             B_nzn_in                => B_nzn_fromStage1_toPSR1,
-            INFO_newOp_in           => newOp,
             INFO_OpCode_in          => QA_OpCode,
             INFO_OpTag_in           => QA_OpTag,
             INFO_ReadyStage_in      => INFO_ReadyStage_fromStage1_toPSR1,
@@ -462,7 +446,6 @@ begin
             B_nzn_out               => B_nzn_fromPSR1_toPSR2,
             B_sf_out                => B_sf_fromPSR1_toPSR2,
             B_frac_out              => B_frac_fromPSR1_toStage2,
-            INFO_newOp_out          => INFO_newOp_fromPSR1_toPSR2,
             INFO_OpCode_out         => INFO_OpCode_fromPSR1_toPSR2,
             INFO_OpTag_out          => INFO_OpTag_fromPSR1_toPSR2,
             INFO_ReadyFeedback_out  => INFO_readyStage_fromPSR1_toCtrl
@@ -512,7 +495,6 @@ begin
             B_nzn_in                => B_nzn_fromPSR1_toPSR2,
             B_sf_in                 => B_sf_fromPSR1_toPSR2,
             AB_frac_in              => AB_frac_fromStage2_toPSR2,
-            INFO_newOp_in           => INFO_newOp_fromPSR1_toPSR2,
             INFO_OpCode_in          => INFO_OpCode_fromPSR1_toPSR2,
             INFO_OpTag_in           => INFO_OpTag_fromPSR1_toPSR2,
             INFO_ReadyStage_in      => INFO_ReadyStage_fromStage2_toPSR2,
@@ -526,7 +508,6 @@ begin
             B_sf_out                => B_sf_fromPSR2_toStage3,
             B_nzn_out               => B_nzn_fromPSR2_toPSR3,
             AB_frac_out             => AB_frac_fromPSR2_toPSR3,
-            INFO_newOp_out          => INFO_newOp_fromPSR2_toPSR3,
             INFO_OpCode_out         => INFO_OpCode_fromPSR2_toPSR3,
             INFO_OpTag_out          => INFO_OpTag_fromPSR2_toPSR3,
             INFO_ReadyFeedback_out  => INFO_readyStage_fromPSR2_toCtrl
@@ -573,7 +554,6 @@ begin
             paddedFrac_Sin          => paddedFrac_fromStage3_toPSR3,
             neg_sf_in               => neg_sf_fromStage3_toPSR3,
             AB_sgn_in               => AB_sgn_fromStage3_toPSR3,
-            INFO_newOp_in           => INFO_newOp_fromPSR2_toPSR3,
             INFO_OpCode_in          => INFO_OpCode_fromPSR2_toPSR3,
             INFO_OpTag_in           => INFO_OpTag_fromPSR2_toPSR3,
             INFO_ReadyStage_in      => INFO_ReadyStage_fromStage3_toPSR3,
@@ -588,7 +568,6 @@ begin
             paddedFrac_out          => paddedFrac_fromPSR3_toStage4,
             neg_sf_out              => neg_sf_fromPSR3_toStage4,
             AB_sgn_out              => AB_sgn_fromPSR3_toStage4,
-            INFO_newOp_out          => INFO_newOp_fromPSR3_toPSR4,
             INFO_OpCode_out         => INFO_OpCode_fromPSR3_toPSR4,
             INFO_OpTag_out          => INFO_OpTag_fromPSR3_toPSR4,
             INFO_ReadyFeedback_out  => INFO_readyStage_fromPSR3_toCtrl
@@ -632,7 +611,6 @@ begin
             enable_in               => enable_fromPSR3_toPSR4,
             AB_nar_in               => AB_nar_fromStage4_toPSR4,
             AB_quire_in             => AB_quire_fromStage4_toPSR4,
-            INFO_newOp_in           => INFO_newOp_fromPSR3_toPSR4,
             INFO_OpCode_in          => INFO_OpCode_fromPSR3_toPSR4,
             INFO_OpTag_in           => INFO_OpTag_fromPSR3_toPSR4,
             INFO_ReadyStage_in      => INFO_ReadyStage_fromStage4_toPSR4,
@@ -641,7 +619,6 @@ begin
             enable_out              => enable_fromPSR4_toStage5,
             AB_nar_out              => AB_nar_fromPSR4_toStage5,
             AB_quire_out            => AB_quire_fromPSR4_toStage5,
-            INFO_newOp_out          => INFO_newOp_fromPSR4_toStage5,
             INFO_OpCode_out         => INFO_OpCode_fromPSR4_toStage5,
             INFO_OpTag_out          => INFO_OpTag_fromPSR4_toStage5,
             INFO_ReadyFeedback_out  => INFO_readyStage_fromPSR4_toCtrl
@@ -668,7 +645,6 @@ begin
             enable                  => enable_fromPSR4_toStage5,
             QA_OpCode               => INFO_OpCode_fromPSR4_toStage5,
             QA_OpTag                => INFO_OpTag_fromPSR4_toStage5,
-            newOp                   => INFO_newOp_fromPSR4_toStage5,
             AB_quire                => AB_quire_fromPSR4_toStage5,
             AB_nar                  => AB_nar_fromPSR4_toStage5,
 
