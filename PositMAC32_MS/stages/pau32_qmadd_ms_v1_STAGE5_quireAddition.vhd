@@ -31,7 +31,6 @@ entity Pau32_qmadd_ms_v1_STAGE5_quireAddition is
         enable              : in std_logic;
         QA_OpCode           : in std_logic_vector((OPCODE_LEN-1) downto 0);
         QA_OpTag            : in std_logic_vector((OPTAG_LEN-1) downto 0);
-        newOp               : in std_logic;
         AB_quire            : in std_logic_vector((QUIRE32LEN-1) downto 0);
         AB_nar              : in std_logic;
         
@@ -154,7 +153,6 @@ begin
     A_quireIncrement_QCLR <= 
         (others => '0')     when (rst = '1') else                                          -- Reset
         (others => '0')     when (QA_OpQCLR = '0') else                                    -- Executing different instruction
-        (others => '0')     when (QA_OpQCLR = '1' and newOp = '1' and enable = '0') else   -- New QCLR stall instruction
         (others => '0')     when (QA_OpQCLR = '1' and enable = '0') else                   -- QCLR stall instruction
         (others => '0')     when (QA_OpQCLR = '1' and enable = '1') else                   -- QCLR instruction execution
         (others => '0');                                                                   -- Others
@@ -162,7 +160,6 @@ begin
     B_feedback_QCLR <= 
         (others => '0')     when (rst = '1') else
         (others => '0')     when (QA_OpQCLR = '0') else
-        (others => '0')     when (QA_OpQCLR = '1' and newOp = '1' and enable = '0') else
         (others => '0')     when (QA_OpQCLR = '1' and enable = '0') else
         (others => '0')     when (QA_OpQCLR = '1' and enable = '1') else
         (others => '0');
@@ -170,13 +167,11 @@ begin
     Ready_QCLR <= 
         '0'                 when (rst = '1') else
         '0'                 when (QA_OpQCLR = '0') else
-        '0'                 when (QA_OpQCLR = '1' and newOp = '1' and enable = '0') else
         '1'                 when (QA_OpQCLR = '1' and enable = '1');
 
     Ready_opTag_QCLR <= 
         (others => '0')     when (rst = '1') else
         (others => '0')     when (QA_OpQCLR = '0') else
-        (others => '0')     when (QA_OpQCLR = '1' and newOp = '1' and enable = '0') else
         QA_OpTag            when (QA_OpQCLR = '1' and enable = '1');
     -- QCLR control - END
 
@@ -185,7 +180,6 @@ begin
     A_quireIncrement_QMADD <= 
         (others => '0')     when (rst = '1') else                                          -- Reset
         (others => '0')     when (QA_OpQMADD = '0') else                                   -- Executing different instruction
-        (others => '0')     when (QA_OpQMADD = '1' and newOp = '1' and enable = '0') else  -- New QMADD stall instruction
         (others => '0')     when (QA_OpQMADD = '1' and enable = '0') else                  -- QMADD instruction stall
         AB_quire            when (QA_OpQMADD = '1' and enable = '1') else                  -- QMADD instruction execution
         (others => '0');                                                                   -- Others
@@ -193,7 +187,6 @@ begin
     B_feedback_QMADD <= 
         (others => '0')     when (rst = '1') else
         ABC_add             when (QA_OpQMADD = '0') else
-        ABC_add             when (QA_OpQMADD = '1' and newOp = '1' and enable = '0') else 
         ABC_add             when (QA_OpQMADD = '1' and enable = '0') else
         ABC_add             when (QA_OpQMADD = '1' and enable = '1') else
         ABC_add;
@@ -201,13 +194,11 @@ begin
     Ready_QMADD <= 
         '0'                 when (rst = '1') else
         '0'                 when (QA_OpQMADD = '0') else
-        '0'                 when (QA_OpQMADD = '1' and newOp = '1' and enable = '0') else 
         '1'                 when (QA_OpQMADD = '1' and enable = '1');
 
     Ready_opTag_QMADD <= 
         (others => '0')     when (rst = '1') else
         (others => '0')     when (QA_OpQMADD = '0') else
-        (others => '0')     when (QA_OpQMADD = '1' and newOp = '1' and enable = '0') else 
         QA_OpTag            when (QA_OpQMADD = '1' and enable = '1');
     -- QMADD control - END
 
@@ -216,7 +207,6 @@ begin
     A_quireIncrement_QROUND <= 
         (others => '0')     when (rst = '1') else 
         (others => '0')     when (QA_OpQROUND = '0') else                                   -- Executing different instruction
-        (others => '0')     when (QA_OpQROUND = '1' and newOp = '1' and enable = '0') else  -- New QROUND stall instruction
         (others => '0')     when (QA_OpQROUND = '1' and enable = '0') else                  -- QROUND instruction stall
         (others => '0')     when (QA_OpQROUND = '1' and enable = '1') else                  -- QROUND instruction execution
         (others => '0');                                                                    -- Others
@@ -224,7 +214,6 @@ begin
     B_feedback_QROUND <= 
         (others => '0')     when (rst = '1') else
         ABC_add             when (QA_OpQROUND = '0') else                                   
-        ABC_add             when (QA_OpQROUND = '1' and newOp = '1' and enable = '0') else   
         ABC_add             when (QA_OpQROUND = '1' and enable = '0') else                  
         ABC_add             when (QA_OpQROUND = '1' and enable = '1') else
         ABC_add;                
@@ -232,13 +221,11 @@ begin
     roundCtrl_end <=        
         '0'                 when (rst = '1') else
         '0'                 when (QA_OpQROUND = '0') else
-        '0'                 when (QA_OpQROUND = '1' and newOp = '1' and enable = '0') else
         '1'                 when (QA_OpQROUND = '1' and enable = '1');
 
     Ready_QROUND <= 
         '0'                 when (rst = '1') else
         '0'                 when (QA_OpQROUND = '0') else
-        '0'                 when (QA_OpQROUND = '1' and newOp = '1' and enable = '0') else 
         '0'                 when (QA_OpQROUND = '1' and enable = '1') else
         '0'                 when (QA_OpQROUND = '1' and QA1024_hit_o_reg = '0' and roundCtrl_end = '1') else       
         '1'                 when (QA_OpQROUND = '1' and QA1024_hit_o_reg = '1' and roundCtrl_end = '1');
@@ -246,7 +233,6 @@ begin
     Ready_opTag_QROUND <= 
         (others => '0')     when (rst = '1') else
         (others => '0')     when (QA_OpQROUND = '0') else
-        (others => '0')     when (QA_OpQROUND = '1' and newOp = '1' and enable = '0') else 
         (others => '0')     when (QA_OpQROUND = '1' and enable = '1') else
         (others => '0')     when (QA_OpQROUND = '1' and QA1024_hit_o_reg = '0' and roundCtrl_end = '1') else
         QA_OpTag            when (QA_OpQROUND = '1' and QA1024_hit_o_reg = '1' and roundCtrl_end = '1');
@@ -280,19 +266,18 @@ begin
     negCtrl_ReadyRecv <=
         '0'                     when (rst = '1') else
         '0'                     when (QA_OpQNEG = '0') else
-        '0'                     when (QA_OpQNEG = '1' and enable = '0' and newOp = '1') else
         '1'                     when (QA_OpQNEG = '1' and enable = '1');
 
     negCtrl_RoundDone <=
         '0'                     when (rst = '1') else
         '0'                     when (QA_OpQNEG = '0') else
-        '0'                     when (QA_OpQNEG = '1' and newOp = '1') else
+        '0'                     when (QA_OpQNEG = '1' and enable = '1') else
         '1'                     when (QA_OpQNEG = '1' and negCtrl_ReadyRecv = '1' and negCtrl_enHit = '1' and QA1024_hit_o_reg = '1');
 
     negCtrl_NegDone <=
         '0'                     when (rst = '1') else
         '0'                     when (QA_OpQNEG = '0') else
-        '0'                     when (QA_OpQNEG = '1' and newOp = '1') else
+        '0'                     when (QA_OpQNEG = '1' and enable = '1') else
         '1'                     when (QA_OpQNEG = '1' and negCtrl_RoundDone_d1 = '1');
 
     negCtrl_enHit <=

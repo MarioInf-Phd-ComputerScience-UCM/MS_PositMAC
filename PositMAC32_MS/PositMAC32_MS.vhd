@@ -28,10 +28,10 @@ entity PositMAC32_MS is
         MULTIPLY_ALGORITHM_SELECTED         : type_multiplyAlgorithm            := UNKNOWN;
         MULTIPLY_ALGORITHM_ADDER_SELECTED   : type_multiplyAlgorithm_Adder      := UNKNOWN;
         QUIRE_ADDER_ALGORITHM_SELECTED      : type_quireAdder_Algorithm         := UNKNOWN;
-        N                                   : integer                           := 1024;
-        K                                   : integer                           := 32;
-        LOG_K                               : integer                           := 5;
-        LOG_N_DIV_K                         : integer                           := 5;
+        N                                   : integer                           := 512;
+        K                                   : integer                           := 16;
+        LOG_K                               : integer                           := 4;
+        LOG_N_DIV_K                         : integer                           := 6;
         PIPELINE_STAGE_1                    : std_logic                         := '1';
         PIPELINE_STAGE_2                    : std_logic                         := '1';
         PIPELINE_STAGE_3                    : std_logic                         := '1';
